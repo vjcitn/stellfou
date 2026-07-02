@@ -719,7 +719,7 @@ plot_efa_interactive <- function(x,
   plot_df$type  <- factor(plot_df$type, levels = c("original", "EFA"))
   plot_df$group <- paste(plot_df$cell_id, plot_df$type, sep = ".")
 
-  n_h <- if (is.null(n_harmonics_use)) efa_result$n_harmonics else n_harmonics_use
+  n_h <- if (is.null(n_harmonics_use)) x@n_harmonics else n_harmonics_use
 
   p <- ggplot2::ggplot(
     plot_df,
