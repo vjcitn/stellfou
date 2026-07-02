@@ -92,13 +92,44 @@ message(length(poor_fit), " cells have > 1% relative mean deviation")
 
 ## Visualize a subset of fits
 
+`compute_efa()` returns a `CellEFA` object that bundles the original boundary
+coordinate matrices together with all fitted EFA components in clearly-labeled
+slots (`@boundaries`, `@coefficients`, `@raw_efa`, `@n_harmonics`, `@valid`).
+All visualization functions take this single object.
+
 ```{r lkviz}
-# --- Visualize progressive reconstruction for a few cells ---
+# --- Build a CellEFA object for visualization ---
 boundaries <- extract_cell_boundaries(sfe)
-efa_result <- compute_efa(boundaries, n_harmonics = 12)
-plot_efa_reconstruction(boundaries, efa_result,
-                        cell_ids = names(boundaries)[1:3],
+x <- compute_efa(boundaries, n_harmonics = 12)
+x   # show() prints a compact summary
+
+# Progressive reconstruction panels for three cells
+plot_efa_reconstruction(x,
+                        cell_ids = names(x@boundaries)[1:3],
                         n_harmonics_seq = c(1, 3, 6, 12))
+```
+
+### Spatial overlay
+
+`plot_efa_in_space()` renders all selected cells at their actual tissue
+coordinates so spatial clusters of poor fit are immediately visible.
+
+```{r lkspace}
+# Static overlay: originals (grey) + EFA reconstructions (red)
+# in the original Xenium stage coordinate system
+plot_efa_in_space(x, max_cells = 100)
+```
+
+### Interactive zoom
+
+`plot_efa_interactive()` returns a plotly widget so you can pan and zoom
+into any subregion to examine individual cells, with cell ID shown on hover.
+
+```{r lkinteractive}
+if (requireNamespace("ggplot2", quietly = TRUE) &&
+    requireNamespace("plotly",  quietly = TRUE)) {
+  plot_efa_interactive(x, max_cells = 100)
+}
 ```
 
 ## Some statistics
@@ -154,10 +185,9 @@ Voyager::plotGeometry(sfe,
   message(length(poor_fit), " cells have > 1% relative mean deviation")
 
   # --- Visualize progressive reconstruction for a few cells ---
-  boundaries <- extract_cell_boundaries(sfe)
-  efa_result <- compute_efa(boundaries, n_harmonics = 12)
-  plot_efa_reconstruction(boundaries, efa_result,
-                          cell_ids = names(boundaries)[1:3],
+  # x was already built above; reuse it here
+  plot_efa_reconstruction(x,
+                          cell_ids = names(x@boundaries)[1:3],
                           n_harmonics_seq = c(1, 3, 6, 12))
 
   # --- PCA on shape space is already in reducedDim ---
