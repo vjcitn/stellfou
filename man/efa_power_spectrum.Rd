@@ -6,12 +6,11 @@
 shape analysis -- code created in dialogue with claude.ai
 Opus 4.6, June 14 2026}
 \usage{
-efa_power_spectrum(efa_result, normalize_power = TRUE)
+efa_power_spectrum(x, normalize_power = TRUE)
 }
 \arguments{
-\item{efa_result}{Output of \code{\link{compute_efa}}, which
-must contain a \code{coefficients} matrix with columns named
-a1..aN, b1..bN, c1..cN, d1..dN.}
+\item{x}{A \code{\link{CellEFA}} object (output of
+\code{\link{compute_efa}}).}
 
 \item{normalize_power}{Logical; if TRUE (default), each row is
 divided by its total power, yielding unit-sum proportions.
@@ -46,9 +45,17 @@ n_harmonics) matrix suitable for PCA, clustering, or spatial
 autocorrelation analysis without orientation artifacts.
 }
 \examples{
-# After running the EFA pipeline:
-# boundaries <- extract_cell_boundaries(sfe)
-# efa_result <- compute_efa(boundaries, n_harmonics = 12)
-# ps <- efa_power_spectrum(efa_result)
-# head(ps)
+make_ellipse <- function(cx, cy, a, b, n = 200L) {
+  theta <- seq(0, 2 * pi, length.out = n + 1L)[-(n + 1L)]
+  cbind(x = cx + a * cos(theta), y = cy + b * sin(theta))
+}
+# Three cells with different shapes but identical orientation
+boundaries <- list(
+  round  = make_ellipse(0, 0, 10, 10),
+  oval   = make_ellipse(0, 0, 15,  6),
+  skinny = make_ellipse(0, 0, 20,  3)
+)
+x <- compute_efa(boundaries, n_harmonics = 6)
+ps <- efa_power_spectrum(x)
+round(ps, 3)
 }

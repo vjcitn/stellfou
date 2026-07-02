@@ -6,7 +6,7 @@
 \usage{
 efa_power_pca(
   sfe,
-  efa_result,
+  x,
   n_pcs = 10,
   store_spectrum_name = "EFA_power",
   store_pca_name = "EFA_power_PCA"
@@ -15,7 +15,8 @@ efa_power_pca(
 \arguments{
 \item{sfe}{SpatialFeatureExperiment object}
 
-\item{efa_result}{Output of \code{\link{compute_efa}}}
+\item{x}{A \code{\link{CellEFA}} object (output of
+\code{\link{compute_efa}})}
 
 \item{n_pcs}{Number of principal components to retain}
 
@@ -40,10 +41,15 @@ a shape space free of orientation artifacts, complementing
 the standard EFA PCA which uses normalized coefficients.
 }
 \examples{
-# sfe <- run_efa_pipeline(sfe, n_harmonics = 12)
-# boundaries <- extract_cell_boundaries(sfe)
-# efa_result <- compute_efa(boundaries, n_harmonics = 12)
-# out <- efa_power_pca(sfe, efa_result)
-# sfe <- out$sfe
-# # Now "EFA_power" and "EFA_power_PCA" are in reducedDims
+if (requireNamespace("SFEData", quietly = TRUE)) {
+  library(SpatialFeatureExperiment)
+  sfepath <- SFEData::XeniumOutput("v2")
+  sfe <- readXenium(sfepath)
+  boundaries <- extract_cell_boundaries(sfe)
+  x <- compute_efa(boundaries, n_harmonics = 12)
+  sfe <- store_efa_in_sfe(sfe, x)
+  out <- efa_power_pca(sfe, x)
+  sfe <- out$sfe
+  print(reducedDimNames(sfe))
+}
 }

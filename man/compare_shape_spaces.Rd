@@ -23,7 +23,8 @@ in reducedDims}
 }
 \value{
 A matrix of absolute Pearson correlations between
-  coefficient PCs (rows) and power PCs (columns)
+  coefficient PCs (rows) and power PCs (columns), returned
+  invisibly
 }
 \description{
 Produces a diagnostic showing how much of the standard EFA PCA
@@ -34,8 +35,17 @@ Strong correlations indicate shape-dominated PCs; weak
 correlations indicate orientation-dominated PCs.
 }
 \examples{
-# After running both PCA variants:
-# cor_mat <- compare_shape_spaces(sfe, n_pcs = 5)
-# # High diagonal = coefficient PCs capture intrinsic shape
-# # Low diagonal = coefficient PCs driven by orientation
+if (requireNamespace("SFEData", quietly = TRUE)) {
+  library(SpatialFeatureExperiment)
+  sfepath <- SFEData::XeniumOutput("v2")
+  sfe <- readXenium(sfepath)
+  sfe <- run_efa_pipeline(sfe, n_harmonics = 12)
+  boundaries <- extract_cell_boundaries(sfe)
+  x <- compute_efa(boundaries, n_harmonics = 12)
+  out <- efa_power_pca(sfe, x)
+  sfe <- out$sfe
+  cor_mat <- compare_shape_spaces(sfe, n_pcs = 5)
+  # High diagonal values: PC captures intrinsic shape
+  # Low diagonal values: PC driven by cell orientation
+}
 }

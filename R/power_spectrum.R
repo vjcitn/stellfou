@@ -24,9 +24,8 @@
 #' n_harmonics) matrix suitable for PCA, clustering, or spatial
 #' autocorrelation analysis without orientation artifacts.
 #'
-#' @param efa_result Output of \code{\link{compute_efa}}, which
-#'   must contain a \code{coefficients} matrix with columns named
-#'   a1..aN, b1..bN, c1..cN, d1..dN.
+#' @param x A \code{\link{CellEFA}} object (output of
+#'   \code{\link{compute_efa}}).
 #' @param normalize_power Logical; if TRUE (default), each row is
 #'   divided by its total power, yielding unit-sum proportions.
 #'   If FALSE, raw power values are returned (retaining size
@@ -35,15 +34,23 @@
 #'   harmonic (\code{power_H1}, \code{power_H2}, ...).  Cells
 #'   with NA coefficients produce NA rows.
 #' @examples
-#' # After running the EFA pipeline:
-#' # boundaries <- extract_cell_boundaries(sfe)
-#' # efa_result <- compute_efa(boundaries, n_harmonics = 12)
-#' # ps <- efa_power_spectrum(efa_result)
-#' # head(ps)
+#' make_ellipse <- function(cx, cy, a, b, n = 200L) {
+#'   theta <- seq(0, 2 * pi, length.out = n + 1L)[-(n + 1L)]
+#'   cbind(x = cx + a * cos(theta), y = cy + b * sin(theta))
+#' }
+#' # Three cells with different shapes but identical orientation
+#' boundaries <- list(
+#'   round  = make_ellipse(0, 0, 10, 10),
+#'   oval   = make_ellipse(0, 0, 15,  6),
+#'   skinny = make_ellipse(0, 0, 20,  3)
+#' )
+#' x <- compute_efa(boundaries, n_harmonics = 6)
+#' ps <- efa_power_spectrum(x)
+#' round(ps, 3)
 #' @export
-efa_power_spectrum <- function(efa_result, normalize_power = TRUE) {
-  n_h <- efa_result$n_harmonics
-  coefs <- efa_result$coefficients
+efa_power_spectrum <- function(x, normalize_power = TRUE) {
+  n_h   <- x@n_harmonics
+  coefs <- x@coefficients
 
   power_mat <- matrix(NA_real_, nrow = nrow(coefs), ncol = n_h)
   for (k in seq_len(n_h)) {
@@ -74,7 +81,8 @@ efa_power_spectrum <- function(efa_result, normalize_power = TRUE) {
 #' the standard EFA PCA which uses normalized coefficients.
 #'
 #' @param sfe SpatialFeatureExperiment object
-#' @param efa_result Output of \code{\link{compute_efa}}
+#' @param x A \code{\link{CellEFA}} object (output of
+#'   \code{\link{compute_efa}})
 #' @param n_pcs Number of principal components to retain
 #' @param store_spectrum_name Name for the power spectrum
 #'   reducedDim (NULL to skip storing)
@@ -87,19 +95,24 @@ efa_power_spectrum <- function(efa_result, normalize_power = TRUE) {
 #'     \item{power_spectrum}{The (n_cells x n_harmonics) matrix}
 #'   }
 #' @examples
-#' # sfe <- run_efa_pipeline(sfe, n_harmonics = 12)
-#' # boundaries <- extract_cell_boundaries(sfe)
-#' # efa_result <- compute_efa(boundaries, n_harmonics = 12)
-#' # out <- efa_power_pca(sfe, efa_result)
-#' # sfe <- out$sfe
-#' # # Now "EFA_power" and "EFA_power_PCA" are in reducedDims
+#' if (requireNamespace("SFEData", quietly = TRUE)) {
+#'   library(SpatialFeatureExperiment)
+#'   sfepath <- SFEData::XeniumOutput("v2")
+#'   sfe <- readXenium(sfepath)
+#'   boundaries <- extract_cell_boundaries(sfe)
+#'   x <- compute_efa(boundaries, n_harmonics = 12)
+#'   sfe <- store_efa_in_sfe(sfe, x)
+#'   out <- efa_power_pca(sfe, x)
+#'   sfe <- out$sfe
+#'   print(reducedDimNames(sfe))
+#' }
 #' @export
 efa_power_pca <- function(sfe,
-                          efa_result,
+                          x,
                           n_pcs = 10,
                           store_spectrum_name = "EFA_power",
                           store_pca_name = "EFA_power_PCA") {
-  ps <- efa_power_spectrum(efa_result, normalize_power = TRUE)
+  ps <- efa_power_spectrum(x, normalize_power = TRUE)
 
   if (!is.null(store_spectrum_name)) {
     SingleCellExperiment::reducedDim(sfe, store_spectrum_name) <- ps
@@ -126,7 +139,7 @@ efa_power_pca <- function(sfe,
 
   message("Power spectrum PCA stored as '", store_pca_name, "'.")
   message("  Variance explained by first ", n_pcs, " PCs: ",
-          round(100 * sum(pca_res$sdev[1:n_pcs]^2) /
+          round(100 * sum(pca_res$sdev[seq_len(n_pcs)]^2) /
                   sum(pca_res$sdev^2), 1), "%")
 
   list(sfe = sfe, pca = pca_res, power_spectrum = ps)
@@ -148,31 +161,41 @@ efa_power_pca <- function(sfe,
 #' @param coef_pca_name Name of the coefficient-based PCA
 #' @param power_pca_name Name of the power-spectrum PCA
 #' @return A matrix of absolute Pearson correlations between
-#'   coefficient PCs (rows) and power PCs (columns)
+#'   coefficient PCs (rows) and power PCs (columns), returned
+#'   invisibly
 #' @examples
-#' # After running both PCA variants:
-#' # cor_mat <- compare_shape_spaces(sfe, n_pcs = 5)
-#' # # High diagonal = coefficient PCs capture intrinsic shape
-#' # # Low diagonal = coefficient PCs driven by orientation
+#' if (requireNamespace("SFEData", quietly = TRUE)) {
+#'   library(SpatialFeatureExperiment)
+#'   sfepath <- SFEData::XeniumOutput("v2")
+#'   sfe <- readXenium(sfepath)
+#'   sfe <- run_efa_pipeline(sfe, n_harmonics = 12)
+#'   boundaries <- extract_cell_boundaries(sfe)
+#'   x <- compute_efa(boundaries, n_harmonics = 12)
+#'   out <- efa_power_pca(sfe, x)
+#'   sfe <- out$sfe
+#'   cor_mat <- compare_shape_spaces(sfe, n_pcs = 5)
+#'   # High diagonal values: PC captures intrinsic shape
+#'   # Low diagonal values: PC driven by cell orientation
+#' }
 #' @export
 compare_shape_spaces <- function(sfe,
                                   n_pcs = 5,
                                   coef_pca_name = "EFA_PCA",
                                   power_pca_name = "EFA_power_PCA") {
-  coef_scores <- SingleCellExperiment::reducedDim(sfe, coef_pca_name)
+  coef_scores  <- SingleCellExperiment::reducedDim(sfe, coef_pca_name)
   power_scores <- SingleCellExperiment::reducedDim(sfe, power_pca_name)
 
   n_pcs <- min(n_pcs, ncol(coef_scores), ncol(power_scores))
-  coef_scores <- coef_scores[, seq_len(n_pcs)]
+  coef_scores  <- coef_scores[,  seq_len(n_pcs)]
   power_scores <- power_scores[, seq_len(n_pcs)]
 
   # Use only cells valid in both
-  valid <- complete.cases(coef_scores) & complete.cases(power_scores)
-  coef_sub <- coef_scores[valid, ]
+  valid    <- complete.cases(coef_scores) & complete.cases(power_scores)
+  coef_sub  <- coef_scores[valid, ]
   power_sub <- power_scores[valid, ]
 
   cor_mat <- abs(cor(coef_sub, power_sub))
-  rownames(cor_mat) <- paste0("coef_PC", seq_len(n_pcs))
+  rownames(cor_mat) <- paste0("coef_PC",  seq_len(n_pcs))
   colnames(cor_mat) <- paste0("power_PC", seq_len(n_pcs))
 
   message("Absolute correlations between coefficient PCs and ",
