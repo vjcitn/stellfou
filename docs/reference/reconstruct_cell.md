@@ -1,55 +1,32 @@
-<div id="main" class="col-md-9" role="main">
-
 # Reconstruct a cell boundary from its EFA coefficients
-
-<div class="ref-description section level2">
 
 Reconstruct a cell boundary from its EFA coefficients
 
-</div>
-
-<div class="section level2">
-
 ## Usage
 
-<div class="sourceCode">
-
 ``` r
-reconstruct_cell(efa_result, cell_id, n_harmonics_use = NULL, n_points = 300)
+reconstruct_cell(x, cell_id, n_harmonics_use = NULL, n_points = 300)
 ```
-
-</div>
-
-</div>
-
-<div class="section level2">
 
 ## Arguments
 
--   efa\_result:
+- x:
 
-    Output of compute\_efa()
+  A `CellEFA` object (output of compute_efa())
 
--   cell\_id:
+- cell_id:
 
-    Character; which cell to reconstruct
+  Character; which cell to reconstruct
 
--   n\_harmonics\_use:
+- n_harmonics_use:
 
-    How many harmonics to use in reconstruction (NULL = all available)
+  How many harmonics to use in reconstruction (NULL = all available)
 
--   n\_points:
+- n_points:
 
-    Number of points in the reconstructed contour
-
-</div>
-
-<div class="section level2">
+  Number of points in the reconstructed contour
 
 ## Value
 
-(n\_points x 2) matrix of reconstructed coordinates
-
-</div>
-
-</div>
+(n_points x 2) matrix of reconstructed coordinates in the original
+tissue coordinate system

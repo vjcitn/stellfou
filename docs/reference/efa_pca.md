@@ -1,55 +1,31 @@
-<div id="main" class="col-md-9" role="main">
-
 # PCA on EFA coefficients and optionally store in SFE
-
-<div class="ref-description section level2">
 
 PCA on EFA coefficients and optionally store in SFE
 
-</div>
-
-<div class="section level2">
-
 ## Usage
-
-<div class="sourceCode">
 
 ``` r
 efa_pca(sfe, efa_dim_name = "EFA", n_pcs = 10, store_name = "EFA_PCA")
 ```
 
-</div>
-
-</div>
-
-<div class="section level2">
-
 ## Arguments
 
--   sfe:
+- sfe:
 
-    SFE object with EFA reducedDim already stored
+  SFE object with EFA reducedDim already stored
 
--   efa\_dim\_name:
+- efa_dim_name:
 
-    Name of the EFA reducedDim
+  Name of the EFA reducedDim
 
--   n\_pcs:
+- n_pcs:
 
-    Number of PCs to retain
+  Number of PCs to retain
 
--   store\_name:
+- store_name:
 
-    Name for the PCA reducedDim (NULL = don't store)
-
-</div>
-
-<div class="section level2">
+  Name for the PCA reducedDim (NULL = don't store)
 
 ## Value
 
 prcomp result, invisibly
-
-</div>
-
-</div>

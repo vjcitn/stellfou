@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">stellfou</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.0.3</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.0.5</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -17,6 +17,10 @@
     <div id="navbar" class="collapse navbar-collapse ms-3">
       <ul class="navbar-nav me-auto"><li class="nav-item"><a class="nav-link" href="../articles/stellfou.html">Get started</a></li>
 <li class="active nav-item"><a class="nav-link" href="../reference/index.html">Reference</a></li>
+<li class="nav-item dropdown">
+  <button class="nav-link dropdown-toggle" type="button" id="dropdown-articles" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Articles</button>
+  <ul class="dropdown-menu" aria-labelledby="dropdown-articles"><li><a class="dropdown-item" href="../articles/large_structures.html">Large Structure Shape Analysis and Component Fusion</a></li>
+  </ul></li>
       </ul><ul class="navbar-nav"><li class="nav-item"><form class="form-inline" role="search">
  <input class="form-control" type="search" name="search-input" id="search-input" autocomplete="off" aria-label="Search site" placeholder="Search for" data-search-index="../search.json"></form></li>
 <li class="nav-item"><a class="nav-link" href="https://github.com/vjcitn/stellfou/" aria-label="GitHub"><span class="fa fab fa-github fa-lg"></span></a></li>
@@ -43,10 +47,31 @@
 
       <dl><dt>
 
+          <code><a href="CellEFA-class.html">CellEFA-class</a></code>
+
+        </dt>
+        <dd>Container for cell boundary coordinates and their EFA fit</dd>
+
+        <dt>
+
+          <code><a href="compare_shape_spaces.html">compare_shape_spaces()</a></code>
+
+        </dt>
+        <dd>Compare orientation-sensitive and orientation-invariant shape spaces</dd>
+
+        <dt>
+
           <code><a href="compute_efa.html">compute_efa()</a></code>
 
         </dt>
         <dd>Compute EFA for all cell boundaries</dd>
+
+        <dt>
+
+          <code><a href="compute_jaccard_lof.html">compute_jaccard_lof()</a></code>
+
+        </dt>
+        <dd>Compute Jaccard Lack-of-Fit between two shapes</dd>
 
         <dt>
 
@@ -64,6 +89,27 @@
 
         <dt>
 
+          <code><a href="efa_power_pca.html">efa_power_pca()</a></code>
+
+        </dt>
+        <dd>PCA on orientation-invariant power spectrum</dd>
+
+        <dt>
+
+          <code><a href="efa_power_spectrum.html">efa_power_spectrum()</a></code>
+
+        </dt>
+        <dd>Power spectrum descriptors for rotation/reflection-invariant shape analysis – code created in dialogue with claude.ai Opus 4.6, June 14 2026</dd>
+
+        <dt>
+
+          <code><a href="efa_to_sf.html">efa_to_sf()</a></code>
+
+        </dt>
+        <dd>Convert EFA reconstructions to sf polygons in original coordinate space</dd>
+
+        <dt>
+
           <code><a href="extract_cell_boundaries.html">extract_cell_boundaries()</a></code>
 
         </dt>
@@ -71,10 +117,59 @@
 
         <dt>
 
+          <code><a href="find_optimal_translation.html">find_optimal_translation()</a></code>
+
+        </dt>
+        <dd>Find optimal translation shift between two point sets</dd>
+
+        <dt>
+
+          <code><a href="fuse_components.html">fuse_components()</a></code>
+
+        </dt>
+        <dd>Morphologically fuse disconnected components in a binary mask</dd>
+
+        <dt>
+
+          <code><a href="get_listw.html">get_listw()</a></code>
+
+        </dt>
+        <dd>Safely extract a listw object from an SFE colGraph</dd>
+
+        <dt>
+
+          <code><a href="get_nb.html">get_nb()</a></code>
+
+        </dt>
+        <dd>Extract the nb (neighbors) list from a colGraph</dd>
+
+        <dt>
+
+          <code><a href="neighborhood_shape_heterogeneity.html">neighborhood_shape_heterogeneity()</a></code>
+
+        </dt>
+        <dd>Compute shape heterogeneity in spatial neighborhoods</dd>
+
+        <dt>
+
           <code><a href="nn_dists.html">nn_dists()</a></code>
 
         </dt>
         <dd>Compute nearest-neighbor distances from each row of A to B</dd>
+
+        <dt>
+
+          <code><a href="plot_efa_in_space.html">plot_efa_in_space()</a></code>
+
+        </dt>
+        <dd>Plot EFA-reconstructed and original boundaries in original coordinate space</dd>
+
+        <dt>
+
+          <code><a href="plot_efa_interactive.html">plot_efa_interactive()</a></code>
+
+        </dt>
+        <dd>Interactive spatial plot of EFA reconstructions via ggplot2 and plotly</dd>
 
         <dt>
 
@@ -127,6 +222,20 @@
 
         <dt>
 
+          <code><a href="shape_lisa.html">shape_lisa()</a></code>
+
+        </dt>
+        <dd>Compute local indicators of spatial association (LISA) for shape</dd>
+
+        <dt>
+
+          <code><a href="spatial_shape_analysis.html">spatial_shape_analysis()</a></code>
+
+        </dt>
+        <dd>Build a spatial neighbor graph and compute Moran's I for shape features</dd>
+
+        <dt>
+
           <code><a href="store_efa_in_sfe.html">store_efa_in_sfe()</a></code>
 
         </dt>
@@ -147,7 +256,7 @@
 </div>
 
 <div class="pkgdown-footer-right">
-  <p>Site built with <a href="https://pkgdown.r-lib.org/" class="external-link">pkgdown</a> 2.2.0.</p>
+  <p>Site built with <a href="https://pkgdown.r-lib.org/" class="external-link">pkgdown</a> 2.2.1.</p>
 </div>
 
     </footer></div>

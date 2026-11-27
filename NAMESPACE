@@ -28,6 +28,8 @@ import(EBImage)
 import(Momocs)
 import(SpatialFeatureExperiment)
 import(sf)
-importFrom(methods,new)
-importFrom(methods,setClass)
-importFrom(methods,setMethod)
+importFrom(methods,
+  new,
+  setClass,
+  setMethod
+)

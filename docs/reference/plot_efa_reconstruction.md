@@ -1,57 +1,32 @@
-<div id="main" class="col-md-9" role="main">
-
 # Plot original vs reconstructed cell boundaries
-
-<div class="ref-description section level2">
 
 Plot original vs reconstructed cell boundaries
 
-</div>
-
-<div class="section level2">
-
 ## Usage
-
-<div class="sourceCode">
 
 ``` r
 plot_efa_reconstruction(
-  boundaries,
-  efa_result,
+  x,
   cell_ids = NULL,
   n_harmonics_seq = c(1, 3, 6, 12),
   ncol = length(n_harmonics_seq)
 )
 ```
 
-</div>
-
-</div>
-
-<div class="section level2">
-
 ## Arguments
 
--   boundaries:
+- x:
 
-    Named list of coordinate matrices
+  A `CellEFA` object (output of compute_efa())
 
--   efa\_result:
+- cell_ids:
 
-    Output of compute\_efa()
+  Character vector of cell IDs to plot
 
--   cell\_ids:
+- n_harmonics_seq:
 
-    Character vector of cell IDs to plot
+  Harmonic counts to show progressive reconstruction
 
--   n\_harmonics\_seq:
+- ncol:
 
-    Harmonic counts to show progressive reconstruction
-
--   ncol:
-
-    Number of columns in the plot layout
-
-</div>
-
-</div>
+  Number of columns in the plot layout

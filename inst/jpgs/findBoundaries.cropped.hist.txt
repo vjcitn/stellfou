@@ -1,0 +1,44 @@
+library(SpatialData.data)
+ls(2)
+xen = JanesickBreastXeniumRep1()
+xen
+library(SpatialData.plot)
+ls(2)
+plotImage() + image(xen)
+?plotImage
+plotSpatialData() + plotImage(xen)
+plotSpatialData() + plotImage(xen,1)
+plotSpatialData() + plotImage(xen,2)
+xen
+plotSpatialData() + plotShapes(xen)
+plotSpatialData() + plotShape(xen)
+search()
+ls(2)
+?bbox
+ls(3)
+?crop
+a <- sf::st_bbox(c(xmin=5000, xmax=15000, ymin=10000, ymax=20000))
+cc = crop(xen, a)
+cc
+getwd()
+savehistory(file="workxen.hist.txt")
+plotSpatialData() + plotShape(cc)
+str(cc)
+saveRDS(cc, file="croppedXen.rds")
+getwd()
+search()
+library(stellfou)
+ls(2)
+?compute_efa
+?extract_cell_boundaries
+cc
+croppedSFE = as(cc, "SpatialFeatureExperiment")
+library(SpatialFeatureExperiment)
+croppedSFE = as(cc, "SpatialFeatureExperiment")
+extract_cell_boundaries
+cc
+shapes(cc,1)
+shape(cc,1)
+shape(cc,1)@data
+plot(shape(cc,1)@data)
+savehistory(file="findBoundaries.cropped.hist.txt")

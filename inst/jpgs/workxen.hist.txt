@@ -1,0 +1,24 @@
+library(SpatialData.data)
+ls(2)
+xen = JanesickBreastXeniumRep1()
+xen
+library(SpatialData.plot)
+ls(2)
+plotImage() + image(xen)
+?plotImage
+plotSpatialData() + plotImage(xen)
+plotSpatialData() + plotImage(xen,1)
+plotSpatialData() + plotImage(xen,2)
+xen
+plotSpatialData() + plotShapes(xen)
+plotSpatialData() + plotShape(xen)
+search()
+ls(2)
+?bbox
+ls(3)
+?crop
+a <- sf::st_bbox(c(xmin=5000, xmax=15000, ymin=10000, ymax=20000))
+cc = crop(xen, a)
+cc
+getwd()
+savehistory(file="workxen.hist.txt")
