@@ -1,7 +1,7 @@
 Package: stellfou
 Title: Illustration of elliptical fourier analysis of cell shapes
 	in spatial transcriptomics data
-Version: 0.0.3
+Version: 0.0.6
 Authors@R:
     c(person(given = "Vince",
            family = "Carey",
@@ -13,12 +13,12 @@ Description: This package was coded with Claude to explore the
 	use of the Momocs package in modeling cell boundary
 	data arising in spatial transcriptomics.
 Depends: R (>= 4.1.0)
-Suggests: knitr, BiocStyle, testthat, rmarkdown
-Imports: Momocs, SpatialFeatureExperiment, SummarizedExperiment, sf
+Suggests: knitr, BiocStyle, testthat, rmarkdown, ggplot2, plotly, SFEData, Voyager
+Imports: Momocs, SpatialFeatureExperiment, SummarizedExperiment, sf, EBImage, stars, spdep
 License: Artistic-2.0
 VignetteBuilder: knitr
 biocViews: Infrastructure
 Encoding: UTF-8
 URL: https://github.com/vjcitn/stellfou
 BugReports: https://github.com/vjcitn/stellfou/issues
-Config/roxygen2/version: 8.0.0
+Config/roxygen2/version: 8.1.1

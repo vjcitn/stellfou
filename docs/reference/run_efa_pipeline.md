@@ -1,18 +1,8 @@
-<div id="main" class="col-md-9" role="main">
-
 # Run the full EFA pipeline on an SFE object
-
-<div class="ref-description section level2">
 
 Run the full EFA pipeline on an SFE object
 
-</div>
-
-<div class="section level2">
-
 ## Usage
-
-<div class="sourceCode">
 
 ``` r
 run_efa_pipeline(
@@ -27,51 +17,41 @@ run_efa_pipeline(
 )
 ```
 
-</div>
-
-</div>
-
-<div class="section level2">
-
 ## Arguments
 
--   sfe:
+- sfe:
 
-    SpatialFeatureExperiment object with cell segmentation
+  SpatialFeatureExperiment object with cell segmentation
 
--   geom\_name:
+- geom_name:
 
-    Geometry name (default "cellSeg")
+  Geometry name (default "cellSeg")
 
--   n\_points:
+- n_points:
 
-    Points to resample each boundary to
+  Points to resample each boundary to
 
--   n\_harmonics:
+- n_harmonics:
 
-    Number of Fourier harmonics
+  Number of Fourier harmonics
 
--   normalize:
+- normalize:
 
-    Normalize coefficients
+  Normalize coefficients
 
--   do\_pca:
+- do_pca:
 
-    Run PCA on the shape space
+  Run PCA on the shape space
 
--   n\_pcs:
+- n_pcs:
 
-    Number of PCs to retain
+  Number of PCs to retain
 
-</div>
+- compute_gof:
 
-<div class="section level2">
+  Logical; compute goodness-of-fit metrics (default TRUE)
 
 ## Value
 
-Modified SFE object with EFA and optionally EFA\_PCA in reducedDims, and
-efa\_complexity / efa\_ellipticity in colData
-
-</div>
-
-</div>
+Modified SFE object with EFA and optionally EFA_PCA in reducedDims, and
+efa_complexity / efa_ellipticity in colData

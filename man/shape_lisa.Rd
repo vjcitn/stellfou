@@ -24,10 +24,24 @@ shape_lisa(
 \item{p_threshold}{Significance threshold}
 }
 \value{
-Modified SFE with LISA classifications in colData
+Modified SFE with LISA classifications in colData:
+  \code{lisa_<feature>} (factor of cluster types) and
+  \code{local_moran_<feature>} (local Moran's I statistic).
 }
 \description{
 Identifies spatial clusters of morphologically similar cells.
 Cells are classified as High-High, Low-Low (clusters),
 High-Low, Low-High (outliers), or Not significant.
+}
+\examples{
+if (requireNamespace("SFEData",  quietly = TRUE) &&
+    requireNamespace("Voyager",  quietly = TRUE)) {
+  library(SpatialFeatureExperiment)
+  sfepath <- SFEData::XeniumOutput("v2")
+  sfe <- readXenium(sfepath)
+  sfe <- run_efa_pipeline(sfe, n_harmonics = 12)
+  sfe <- spatial_shape_analysis(sfe, k = 6)
+  sfe <- shape_lisa(sfe, feature = "shape_PC1", nsim = 99)
+  print(table(sfe$lisa_shape_PC1))
+}
 }
