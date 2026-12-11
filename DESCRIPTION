@@ -1,7 +1,7 @@
 Package: stellfou
 Title: Illustration of elliptical fourier analysis of cell shapes
 	in spatial transcriptomics data
-Version: 0.0.6
+Version: 0.0.8
 Authors@R:
     c(person(given = "Vince",
            family = "Carey",
