@@ -10,7 +10,7 @@
 #' @param mask A binary matrix or 2D logical matrix.
 #' @param brush_size Integer; size of the disk brush used for dilation (must be odd).
 #' @return A matrix of the same dimensions as \code{mask} with fused and labeled components.
-#' @import EBImage
+#' @rawNamespace import(EBImage, except=c(affine,rotate,combine,transpose,translate))
 #' @export
 #' @examples
 #' # Create a small binary matrix with a gap

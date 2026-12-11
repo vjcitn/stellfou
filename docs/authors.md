@@ -14,12 +14,12 @@ Source:
 
 Carey V (2026). *stellfou: Illustration of elliptical fourier analysis
 of cell shapes in spatial transcriptomics data*. R package version
-0.0.5, <https://github.com/vjcitn/stellfou>.
+0.0.9, <https://github.com/vjcitn/stellfou>.
 
     @Manual{,
       title = {stellfou: Illustration of elliptical fourier analysis of cell shapes in spatial transcriptomics data},
       author = {Vince Carey},
       year = {2026},
-      note = {R package version 0.0.5},
+      note = {R package version 0.0.9},
       url = {https://github.com/vjcitn/stellfou},
     }

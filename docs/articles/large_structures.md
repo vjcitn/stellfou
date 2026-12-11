@@ -20,25 +20,6 @@ Evaluate the goodness-of-fit using a Jaccard lack-of-fit metric.
 ``` r
 
 library(stellfou)
-```
-
-    ## Warning: replacing previous import 'EBImage::combine' by 'Momocs::combine' when
-    ## loading 'stellfou'
-
-    ## Warning: replacing previous import 'EBImage::rotate' by
-    ## 'SpatialFeatureExperiment::rotate' when loading 'stellfou'
-
-    ## Warning: replacing previous import 'EBImage::transpose' by
-    ## 'SpatialFeatureExperiment::transpose' when loading 'stellfou'
-
-    ## Warning: replacing previous import 'EBImage::affine' by
-    ## 'SpatialFeatureExperiment::affine' when loading 'stellfou'
-
-    ## Warning: replacing previous import 'EBImage::translate' by
-    ## 'SpatialFeatureExperiment::translate' when loading 'stellfou'
-
-``` r
-
 library(jpeg)
 library(stars)
 library(sf)

@@ -9,32 +9,7 @@ Use SpatialFeatureExperiment to acquire a demonstration Xenium dataset.
 ``` r
 
 library(stellfou)
-```
-
-    ## Warning: replacing previous import 'EBImage::combine' by 'Momocs::combine' when
-    ## loading 'stellfou'
-
-    ## Warning: replacing previous import 'EBImage::rotate' by
-    ## 'SpatialFeatureExperiment::rotate' when loading 'stellfou'
-
-    ## Warning: replacing previous import 'EBImage::transpose' by
-    ## 'SpatialFeatureExperiment::transpose' when loading 'stellfou'
-
-    ## Warning: replacing previous import 'EBImage::affine' by
-    ## 'SpatialFeatureExperiment::affine' when loading 'stellfou'
-
-    ## Warning: replacing previous import 'EBImage::translate' by
-    ## 'SpatialFeatureExperiment::translate' when loading 'stellfou'
-
-``` r
-
 library(SpatialFeatureExperiment)
-```
-
-    ## Warning: package 'SpatialFeatureExperiment' was built under R version 4.6.2
-
-``` r
-
 library(SFEData)
 ```
 
@@ -53,27 +28,12 @@ library(SummarizedExperiment) # for assay(), rowData()
 sfepath = XeniumOutput("v2")
 ```
 
-    ## see ?SFEData and browseVignettes('SFEData') for documentation
-
-    ## loading from cache
-
     ## The downloaded files are in /Users/vincentcarey/Documents/TestAntigravity/stellfou/vignettes/xenium2
 
 ``` r
 
 sfe = readXenium(sfepath)
 ```
-
-    ## >>> Preprocessed sf segmentations found
-    ## >>> Reading cell and nucleus segmentations
-
-    ## >>> Reading cell metadata -> `cells.parquet`
-
-    ## >>> Reading h5 gene count matrix
-
-    ## >>> filtering cellSeg geometries to match 6272 cells with counts > 0
-
-    ## >>> filtering nucSeg geometries to match 6158 cells with counts > 0
 
 ### Pipeline execution
 
@@ -84,64 +44,11 @@ Momocs package, see the 2014 Journal of Statistical Software
 
 ``` r
 
-# --- Run the full pipeline ---
-sfe # before
-```
-
-    ## class: SpatialFeatureExperiment 
-    ## dim: 514 6272 
-    ## metadata(1): Samples
-    ## assays(1): counts
-    ## rownames(514): ENSG00000121270 ENSG00000130234 ...
-    ##   UnassignedCodeword_0497 UnassignedCodeword_0499
-    ## rowData names(3): ID Symbol Type
-    ## colnames(6272): abclkehb-1 abcnopgp-1 ... odmgoega-1 odmgojlc-1
-    ## colData names(9): transcript_counts control_probe_counts ...
-    ##   nucleus_area sample_id
-    ## reducedDimNames(0):
-    ## mainExpName: NULL
-    ## altExpNames(0):
-    ## spatialCoords names(2) : x_centroid y_centroid
-    ## imgData names(4): sample_id image_id data scaleFactor
-    ## 
-    ## unit: micron
-    ## Geometries:
-    ## colGeometries: centroids (POINT), cellSeg (POLYGON), nucSeg (MULTIPOLYGON) 
-    ## 
-    ## Graphs:
-    ## sample01:
-
-``` r
-
 system.time(sfe <- run_efa_pipeline(sfe, n_harmonics = 12))
 ```
 
-    ## Extracting cell boundaries...
-
-    ## Computing EFA (12 harmonics)...
-
-    ##   Successfully computed EFA for 6272 / 6272 cells.
-
-    ##   EFA result fields: A, B, C, D, size, theta, psi, ao, co, lnef
-
-    ## Storing in SFE...
-
-    ##   0 cells have NA shape descriptors (degenerate boundaries).
-
-    ## Computing per-cell goodness-of-fit...
-
-    ##   Median rel. mean deviation: 0.00124
-
-    ##   Median area ratio: 0.9998
-
-    ## Running PCA on shape space...
-
-    ## Done. New reducedDims: 'EFA', 'EFA_PCA'.
-
-    ## New colData columns: 'efa_complexity', 'efa_ellipticity', 'efa_gof_*'.
-
     ##    user  system elapsed 
-    ##  12.868   0.171  13.189
+    ##  11.978   0.110  12.086
 
 ``` r
 
@@ -170,6 +77,36 @@ sfe # after
     ## 
     ## Graphs:
     ## sample01:
+
+``` r
+
+tail(names(colData(sfe)),8) # new columns
+```
+
+    ## [1] "efa_complexity"              "efa_ellipticity"            
+    ## [3] "efa_gof_mean_dev"            "efa_gof_max_dev"            
+    ## [5] "efa_gof_symmetric_hausdorff" "efa_gof_rel_mean_dev"       
+    ## [7] "efa_gof_area_ratio"          "efa_gof_power_captured"
+
+``` r
+
+str(reducedDim(sfe,1)) # 12 harmonics x 4 parameters each
+```
+
+    ##  num [1:6272, 1:48] -1 -1 -1 -1 -1 -1 1 -1 1 -1 ...
+    ##  - attr(*, "dimnames")=List of 2
+    ##   ..$ : chr [1:6272] "abclkehb-1" "abcnopgp-1" "abcobdon-1" "abcohgbl-1" ...
+    ##   ..$ : chr [1:48] "a1" "a2" "a3" "a4" ...
+
+``` r
+
+str(reducedDim(sfe,2)) # 10 PCs of the 48-dim EFA parameter collection
+```
+
+    ##  num [1:6272, 1:10] -3.39 -1.86 -2.3 -2.73 -2.57 ...
+    ##  - attr(*, "dimnames")=List of 2
+    ##   ..$ : chr [1:6272] "abclkehb-1" "abcnopgp-1" "abcobdon-1" "abcohgbl-1" ...
+    ##   ..$ : chr [1:10] "PC1" "PC2" "PC3" "PC4" ...
 
 #### Discussion
 
@@ -281,14 +218,6 @@ slots (`@boundaries`, `@coefficients`, `@raw_efa`, `@n_harmonics`,
 # --- Build a CellEFA object for visualization ---
 boundaries <- extract_cell_boundaries(sfe)
 x <- compute_efa(boundaries, n_harmonics = 12)
-```
-
-    ##   Successfully computed EFA for 6272 / 6272 cells.
-
-    ##   EFA result fields: A, B, C, D, size, theta, psi, ao, co, lnef
-
-``` r
-
 x   # show() prints a compact summary
 ```
 
@@ -314,14 +243,15 @@ plot_efa_reconstruction(x,
 renders all selected cells at their actual tissue coordinates so spatial
 clusters of poor fit are immediately visible.
 
+We skip the evaluation here, deferring to the interactive zoom that
+follows.
+
 ``` r
 
 # Static overlay: originals (grey) + EFA reconstructions (red)
 # in the original Xenium stage coordinate system
-plot_efa_in_space(x, max_cells = 100)
+plot_efa_in_space(x, max_cells = 200)
 ```
-
-![](stellfou_files/figure-html/lkspace-1.png)
 
 #### Interactive zoom
 
@@ -333,7 +263,7 @@ examine individual cells, with cell ID shown on hover.
 
 if (requireNamespace("ggplot2", quietly = TRUE) &&
     requireNamespace("plotly",  quietly = TRUE)) {
-  plot_efa_interactive(x, max_cells = 100)
+  plot_efa_interactive(x, max_cells = 200)
 }
 ```
 
@@ -356,12 +286,6 @@ We continue with the sfe.
 
 ``` r
 
-  library(SpatialFeatureExperiment)
-  library(SummarizedExperiment)
-  library(SFEData)
-  library(stellfou)
-
-
 bbox_roi <- c(xmin = 0, xmax = 1000, ymin = -1000, ymax = 0)
 Voyager::plotGeometry(sfe,
   colGeometryName = c("cellSeg", "nucSeg"),
@@ -378,132 +302,11 @@ Voyager::plotGeometry(sfe,
 
 ``` r
 
-  # --- Run the full pipeline ---
-  sfe <- run_efa_pipeline(sfe, n_harmonics = 12)
-```
-
-    ## Extracting cell boundaries...
-
-    ## Computing EFA (12 harmonics)...
-
-    ##   Successfully computed EFA for 6272 / 6272 cells.
-
-    ##   EFA result fields: A, B, C, D, size, theta, psi, ao, co, lnef
-
-    ## Storing in SFE...
-
-    ##   0 cells have NA shape descriptors (degenerate boundaries).
-
-    ## Computing per-cell goodness-of-fit...
-
-    ##   Median rel. mean deviation: 0.00124
-
-    ##   Median area ratio: 0.9998
-
-    ## Running PCA on shape space...
-
-    ## Done. New reducedDims: 'EFA', 'EFA_PCA'.
-
-    ## New colData columns: 'efa_complexity', 'efa_ellipticity', 'efa_gof_*'.
-
-``` r
-
-  # --- Inspect shape descriptors and goodness-of-fit ---
-  head(colData(sfe)[, c("efa_complexity", "efa_ellipticity")])
-```
-
-    ## DataFrame with 6 rows and 2 columns
-    ##            efa_complexity efa_ellipticity
-    ##                 <integer>       <numeric>
-    ## abclkehb-1              3        0.968491
-    ## abcnopgp-1              2        0.983748
-    ## abcobdon-1              2        0.989320
-    ## abcohgbl-1              3        0.978474
-    ## abcoochm-1              1        0.991878
-    ## abcoplda-1              3        0.971002
-
-``` r
-
-  # GoF summary across all cells
-  gof_cols <- grep("^efa_gof_", names(colData(sfe)), value = TRUE)
-  summary(as.data.frame(colData(sfe)[, gof_cols]))
-```
-
-    ##  efa_gof_mean_dev   efa_gof_max_dev   efa_gof_symmetric_hausdorff
-    ##  Min.   :0.008427   Min.   :0.03299   Min.   :0.03299            
-    ##  1st Qu.:0.027264   1st Qu.:0.10612   1st Qu.:0.10612            
-    ##  Median :0.033008   Median :0.13614   Median :0.13614            
-    ##  Mean   :0.036783   Mean   :0.15040   Mean   :0.15041            
-    ##  3rd Qu.:0.042031   3rd Qu.:0.17785   3rd Qu.:0.17785            
-    ##  Max.   :0.236153   Max.   :0.74138   Max.   :0.74138            
-    ##  efa_gof_rel_mean_dev efa_gof_area_ratio efa_gof_power_captured
-    ##  Min.   :0.000470     Min.   :0.9974     Min.   :1             
-    ##  1st Qu.:0.001069     1st Qu.:0.9996     1st Qu.:1             
-    ##  Median :0.001244     Median :0.9998     Median :1             
-    ##  Mean   :0.001270     Mean   :0.9997     Mean   :1             
-    ##  3rd Qu.:0.001449     3rd Qu.:0.9999     3rd Qu.:1             
-    ##  Max.   :0.002526     Max.   :1.0018     Max.   :1
-
-``` r
-
-  # Distribution of relative mean deviation
-  hist(sfe$efa_gof_rel_mean_dev, breaks = 50,
-       main = "EFA reconstruction error\n(mean deviation / perimeter)",
-       xlab = "Relative mean deviation", col = "grey80")
-```
-
-![](stellfou_files/figure-html/sketch-2.png)
-
-``` r
-
-  # Identify cells with poor fits (may need more harmonics)
-  poor_fit <- which(sfe$efa_gof_rel_mean_dev > 0.01)
-  message(length(poor_fit), " cells have > 1% relative mean deviation")
-```
-
-    ## 0 cells have > 1% relative mean deviation
-
-``` r
-
-  # --- Visualize progressive reconstruction for a few cells ---
-  # x was already built above; reuse it here
-  plot_efa_reconstruction(x,
-                          cell_ids = names(x@boundaries)[1:3],
-                          n_harmonics_seq = c(1, 3, 6, 12))
-```
-
-![](stellfou_files/figure-html/sketch-3.png)
-
-``` r
-
   # --- PCA on shape space is already in reducedDim ---
   # --- Spatial autocorrelation of cell shape ---
-  library(Voyager)
 
   # Global Moran's I: are similar shapes spatially clustered?
   sfe <- spatial_shape_analysis(sfe, k = 6, n_pcs = 5)
-```
-
-    ## Computing Moran's I for: shape_PC1, shape_PC2, shape_PC3, shape_PC4, shape_PC5, efa_ellipticity, efa_complexity
-
-    ## 
-    ## Global Moran's I for shape features:
-
-    ##   shape_PC1: see colFeatureData(sfe)
-
-    ##   shape_PC2: see colFeatureData(sfe)
-
-    ##   shape_PC3: see colFeatureData(sfe)
-
-    ##   shape_PC4: see colFeatureData(sfe)
-
-    ##   shape_PC5: see colFeatureData(sfe)
-
-    ##   efa_ellipticity: see colFeatureData(sfe)
-
-    ##   efa_complexity: see colFeatureData(sfe)
-
-``` r
 
   # Prints Moran's I for shape_PC1..PC5, ellipticity, complexity.
   # Moran's I > 0 and significant = positive spatial autocorrelation
@@ -514,23 +317,6 @@ Voyager::plotGeometry(sfe,
   # Local Moran's I (LISA): WHERE are the shape clusters?
 
   sfe <- shape_lisa(sfe, feature = "shape_PC1", nsim = 999)
-```
-
-    ## Computing local Moran's I for 'shape_PC1' (999 permutations)...
-
-    ## LISA clusters for 'shape_PC1':
-
-    ##   High-High: 245
-
-    ##   High-Low: 156
-
-    ##   Low-High: 51
-
-    ##   Low-Low: 337
-
-    ##   Not significant: 5483
-
-``` r
 
   # Low-Low = clusters of cells with low shape_PC1
   # High-High = clusters of cells with high shape_PC1
@@ -539,13 +325,6 @@ Voyager::plotGeometry(sfe,
   # Shape heterogeneity: where are tissue boundaries?
 
   sfe <- neighborhood_shape_heterogeneity(sfe, feature = "efa_ellipticity")
-```
-
-    ## Stored neighborhood heterogeneity as 'nbhd_sd_efa_ellipticity'.
-
-    ##   Median: 0.0096  Max: 0.1833
-
-``` r
 
   # Cells at tissue interfaces (epithelial/stromal boundaries)
   # will have high neighborhood SD because their neighbors
@@ -565,7 +344,8 @@ Voyager::plotGeometry(sfe,
     sfe[[paste0(test_gene, "_log1p")]] <- log1p(count_mat[test_gene, ])
     # Lee's L statistic: bivariate spatial association
     # (requires Voyager >= 0.5 or spdep::lee.test directly)
-     spdep::lee.mc(sfe$shape_PC1,
+
+  spdep::lee.mc(sfe$shape_PC1,
                  sfe[[paste0(test_gene, "_log1p")]],
                  get_listw(sfe, "knn"), length(sfe$shape_PC1), alternative="two.sided") 
 ```

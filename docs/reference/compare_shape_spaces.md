@@ -58,22 +58,16 @@ if (requireNamespace("SFEData", quietly = TRUE)) {
   # Low diagonal values: PC driven by cell orientation
 }
 #> Warning: replacing previous import ‘BiocGenerics::version’ by ‘BiocManager::version’ when loading ‘AnnotationHub’
-#> Warning: package ‘SpatialFeatureExperiment’ was built under R version 4.6.2
 #> 
 #> Attaching package: ‘SpatialFeatureExperiment’
 #> The following object is masked from ‘package:base’:
 #> 
 #>     scale
-#> 
 #> see ?SFEData and browseVignettes('SFEData') for documentation
 #> loading from cache
 #> The downloaded files are in /Users/vincentcarey/Documents/TestAntigravity/stellfou/docs/reference/xenium2 
-#> >>> Cell segmentations are found in `.parquet` file(s)
+#> >>> Preprocessed sf segmentations found
 #> >>> Reading cell and nucleus segmentations
-#> >>> Making MULTIPOLYGON nuclei geometries
-#> >>> Making POLYGON cell geometries
-#> >>> Checking polygon validity
-#> >>> Saving geometries to parquet files
 #> >>> Reading cell metadata -> `cells.parquet`
 #> >>> Reading h5 gene count matrix
 #> >>> filtering cellSeg geometries to match 6272 cells with counts > 0
